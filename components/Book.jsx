@@ -47,9 +47,11 @@ export function BookRow({ book, onClick }) {
       </span>
       <span className="self-start text-[13px] text-gray-600 tabular-nums md:self-center md:text-[15px] md:text-inherit dark:text-gray-400 md:dark:text-inherit">
         {edition(book)}
-        <span className="mt-0.5 hidden text-sm text-gray-600 md:block dark:text-gray-400">
-          {book.publisher}
-        </span>
+        {book.publisher && book.publisher !== book.author && (
+          <span className="mt-0.5 hidden text-sm text-gray-600 md:block dark:text-gray-400">
+            {book.publisher}
+          </span>
+        )}
       </span>
       <svg
         aria-hidden="true"
