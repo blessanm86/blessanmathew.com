@@ -1,0 +1,3 @@
+interface:
+  display_name: "Log a book"
+  short_description: "Look up ISBNs and update the Books reading log"
