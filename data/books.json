@@ -1,5 +1,27 @@
 [
   {
+    "isbn": "9780553826166",
+    "title": "Killing Floor",
+    "author": "Lee Child",
+    "firstPublished": 1997,
+    "published": 2010,
+    "format": "Paperback",
+    "publisher": "Bantam",
+    "cover": "/books/9780553826166.jpg",
+    "finished": "2026-10"
+  },
+  {
+    "isbn": "9781405954808",
+    "title": "Everyone on This Train Is a Suspect",
+    "author": "Benjamin Stevenson",
+    "firstPublished": 2023,
+    "published": 2024,
+    "format": "Paperback",
+    "publisher": "Penguin",
+    "cover": "/books/9781405954808.jpg",
+    "finished": "2026-01"
+  },
+  {
     "isbn": "9781838430207",
     "title": "Understanding Distributed Systems",
     "author": "Roberto Vitillo",

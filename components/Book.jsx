@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
 
 function Cover({ book, large = false }) {
-  const size = large ? "h-48 max-h-[28vh]" : "h-[78px] max-w-[52px]";
+  const size = large
+    ? "h-[min(42dvh,360px)] md:h-[min(68dvh,460px)]"
+    : "h-[78px] max-w-[52px]";
   return book.cover ? (
     <img
       src={book.cover}
@@ -111,9 +113,9 @@ export function BookDetails({ books, index, onChange }) {
         if (event.key === "ArrowRight") move(1);
         if (event.key === "ArrowLeft") move(-1);
       }}
-      className="m-auto w-[min(410px,94vw)] rounded-2xl bg-white text-inherit shadow-2xl backdrop:bg-gray-950/50 backdrop:backdrop-blur-xs dark:bg-gray-900"
+      className="m-auto max-h-[94dvh] w-[min(480px,94vw)] overflow-y-auto overscroll-contain rounded-2xl bg-white text-inherit shadow-2xl backdrop:bg-gray-950/50 backdrop:backdrop-blur-xs md:w-[min(820px,94vw)] dark:bg-gray-900"
     >
-      <div className="px-5 pt-8 pb-4 text-center sm:px-7">
+      <div className="grid items-center gap-5 px-5 pt-8 pb-3 text-center sm:px-7 md:grid-cols-[43%_minmax(0,1fr)] md:gap-10 md:p-10 md:text-left">
         <button
           type="button"
           aria-label="Close"
@@ -131,49 +133,53 @@ export function BookDetails({ books, index, onChange }) {
             <path d="M6 6l12 12M6 18 18 6" />
           </svg>
         </button>
-        <div aria-live="polite">
-          <Cover book={book} large />
-          <h2
-            id="book-title"
-            className="mt-5 text-2xl leading-tight font-semibold tracking-tight"
-          >
-            {book.title}
-          </h2>
-          <p className="mt-1 text-gray-600 dark:text-gray-400">{book.author}</p>
-          <dl className="mt-5 space-y-2 border-t pt-4 text-sm dark:border-gray-700">
-            {details
-              .filter(([, value]) => value)
-              .map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4">
-                  <dt className="shrink-0 text-gray-600 dark:text-gray-400">
-                    {label}
-                  </dt>
-                  <dd className="text-right font-medium">{value}</dd>
-                </div>
-              ))}
-          </dl>
-        </div>
-        {books.length > 1 && (
-          <div className="mt-5 flex items-center justify-between border-t pt-2 text-sm text-gray-600 dark:border-gray-700 dark:text-gray-400">
-            <button
-              type="button"
-              aria-label="Previous book"
-              className="size-10 cursor-pointer text-xl hover:text-pink-600"
-              onClick={() => move(-1)}
+        <Cover book={book} large />
+        <div>
+          <div aria-live="polite">
+            <h2
+              id="book-title"
+              className="text-2xl leading-tight font-semibold tracking-tight text-balance md:text-3xl"
             >
-              ←
-            </button>
-            {index + 1} of {books.length}
-            <button
-              type="button"
-              aria-label="Next book"
-              className="size-10 cursor-pointer text-xl hover:text-pink-600"
-              onClick={() => move(1)}
-            >
-              →
-            </button>
+              {book.title}
+            </h2>
+            <p className="mt-1 text-gray-600 md:mt-2 md:text-lg dark:text-gray-400">
+              {book.author}
+            </p>
+            <dl className="mt-5 space-y-2 border-t pt-4 text-sm md:mt-7 md:space-y-3 md:pt-6 md:text-base dark:border-gray-700">
+              {details
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4">
+                    <dt className="shrink-0 text-gray-600 dark:text-gray-400">
+                      {label}
+                    </dt>
+                    <dd className="text-right font-medium">{value}</dd>
+                  </div>
+                ))}
+            </dl>
           </div>
-        )}
+          {books.length > 1 && (
+            <div className="mt-5 flex items-center justify-between border-t pt-2 text-sm text-gray-600 md:mt-6 md:pt-4 dark:border-gray-700 dark:text-gray-400">
+              <button
+                type="button"
+                aria-label="Previous book"
+                className="size-10 cursor-pointer text-xl hover:text-pink-600"
+                onClick={() => move(-1)}
+              >
+                ←
+              </button>
+              {index + 1} of {books.length}
+              <button
+                type="button"
+                aria-label="Next book"
+                className="size-10 cursor-pointer text-xl hover:text-pink-600"
+                onClick={() => move(1)}
+              >
+                →
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </dialog>
   );
