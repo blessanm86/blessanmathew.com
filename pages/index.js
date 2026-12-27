@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { getPosts } from "Lib/posts";
+import { getPosts } from "Lib/posts.mjs";
 import Layout from "Components/Layout";
 import Posts from "Components/Posts";
 import { domainName } from "../config";

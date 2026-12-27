@@ -4,21 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-- **Development**: `npm run dev` - Start Next.js development server
-- **Build**: `npm run build` - Create production build 
-- **Production**: `npm start` - Start production server
-- **Format**: `prettier --write .` - Format code (uses default config)
+Use the mise toolchain in `mise.toml` and install with `pnpm install --frozen-lockfile`.
+
+- `pnpm dev` starts the Next.js development server.
+- `pnpm test` runs the tests.
+- `pnpm build` creates the production build.
+- `pnpm start` starts the production server.
+- `pnpm exec prettier --write <files>` formats the changed files.
 
 ## Allowed Commands
-- `npm outdated` - Check for outdated packages
+- `pnpm outdated` checks for outdated packages.
 
 ## Architecture Overview
 
 This is a Next.js-based personal blog website with the following key characteristics:
 
 ### Core Technologies
-- **Framework**: Next.js 12 with React 17
-- **Styling**: Tailwind CSS 3 with dark mode support (`next-themes`)
+- Next.js 16 Pages Router with React 19
+- Tailwind CSS 4 with dark mode support (`next-themes`)
 - **Content**: Markdown posts with frontmatter (using `gray-matter` and `marked`)
 - **Syntax highlighting**: highlight.js
 - **Typography**: @tailwindcss/typography plugin
@@ -27,7 +30,7 @@ This is a Next.js-based personal blog website with the following key characteris
 - `/pages` - Next.js pages with file-based routing
 - `/components` - Reusable React components (JSX files)
 - `/posts` - Markdown blog posts with YAML frontmatter
-- `/lib/posts.js` - Post processing utilities (reading, parsing, filtering)
+- `/lib/posts.mjs` - Post processing utilities (reading, parsing, filtering)
 - `/config.js` - Site configuration (header links, social links, tag styling)
 - `/public` - Static assets
 
@@ -45,4 +48,4 @@ This is a Next.js-based personal blog website with the following key characteris
 - **Component Structure**: Layout component wraps all pages with header, theme toggle, and main content area
 
 ### Content Management
-Posts are stored as Markdown files in `/posts` with filename format `YYYY-MM-DD-slug.md`. Each post requires frontmatter with `date`, `title`, and `tags` fields. The `lib/posts.js` module handles all post operations including listing, filtering by tags, and individual post retrieval with HTML conversion.
+Posts are stored as Markdown files in `/posts` with filename format `YYYY-MM-DD-slug.md`. Each post requires frontmatter with `date`, `title`, and `tags` fields. The `lib/posts.mjs` module handles all post operations including listing, filtering by tags, and individual post retrieval with HTML conversion.

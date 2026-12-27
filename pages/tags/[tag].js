@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { getPosts, getTags } from "../../lib/posts";
+import { getPosts, getTags } from "Lib/posts.mjs";
 import Layout from "../../components/Layout";
 import Posts from "../../components/Posts";
 

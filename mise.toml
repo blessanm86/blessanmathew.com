@@ -1,0 +1,4 @@
+[tools]
+node = "lts"
+# pnpm uses the exact release and integrity hash in package.json.
+pnpm = "12"

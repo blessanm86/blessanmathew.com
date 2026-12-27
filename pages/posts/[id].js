@@ -1,5 +1,5 @@
 import Layout from "Components/Layout";
-import { getPosts, getPost } from "Lib/posts";
+import { getPosts, getPost } from "Lib/posts.mjs";
 import Head from "next/head";
 import "highlight.js/styles/monokai-sublime.css";
 import { domainName } from "../../config";
