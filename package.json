@@ -11,21 +11,21 @@
   "dependencies": {
     "@tailwindcss/typography": "0.5.20",
     "@vercel/analytics": "^1.5.0",
-    "date-fns": "4.1.0",
+    "date-fns": "4.4.0",
     "gray-matter": "4.0.3",
-    "highlight.js": "11.11.1",
+    "highlight.js": "11.13.0",
     "marked": "16.3.0",
-    "marked-highlight": "2.2.2",
+    "marked-highlight": "2.2.4",
     "next": "16.5.3",
     "next-themes": "0.4.6",
-    "react": "19.2.9",
-    "react-dom": "19.2.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "reading-time": "1.5.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "postcss": "8.5.35",
-    "prettier": "3.6.2",
+    "prettier": "3.10.3",
     "tailwindcss": "4.3.5"
   },
   "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
